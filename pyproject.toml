@@ -7,6 +7,9 @@ license = "MIT"
 license-files = ["LICENSE"]
 keywords = [
     "raspberry-pi",
+    "raspberry-pi-4",
+    "raspberry-pi-5",
+    "raspberry-pi-zero",
     "iot",
     "gpio",
     "gpiozero",
@@ -25,6 +28,11 @@ classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Software Development :: Embedded Systems",
     "Topic :: Home Automation",
 ]

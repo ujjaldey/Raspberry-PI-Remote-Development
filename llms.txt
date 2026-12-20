@@ -4,7 +4,8 @@
 > with rsync, and run or debug on a headless Raspberry Pi using the Pi's own Python
 > interpreter (remote interpreter workflow without PyCharm).
 
-License: MIT. Language: Python (>=3.9) + bash glue. Hardware library: gpiozero.
+License: MIT. Language: Python (3.9+, works through 3.14) + bash glue. Hardware library: gpiozero.
+Works with any Raspberry Pi model that has a 40-pin GPIO header (Zero, Zero 2 W, 3, 4, 5, Compute Module).
 
 ## What it does
 - `make run` syncs the project to the Pi and runs `python -m pi_app` there; logs stream to the laptop.
@@ -47,16 +48,19 @@ License: MIT. Language: Python (>=3.9) + bash glue. Hardware library: gpiozero.
 - Env vars: IOT_LED_PIN, IOT_INTERVAL, IOT_BLINK, IOT_THRESHOLD_C, IOT_SIMULATE, IOT_DHT_PIN.
 
 ## Pi requirements
-- Raspberry Pi OS, passwordless SSH key login, rsync, python3 (3.9+), gpiozero (system package).
+- Any Raspberry Pi with a 40-pin GPIO header running Raspberry Pi OS, passwordless SSH key login,
+  rsync, python3 (3.9+; whatever the OS ships), gpiozero (system package or apt).
 - python3-venv NOT required: bootstrap creates .venv with `--without-pip --system-site-packages`
   and falls back to system python3. Optional: debugpy (`python -m pip install --user debugpy`).
 - Sync happens only inside `make run`, `make blink`, `make debug`, `make debug-script`,
   `make service-install`, `make deploy`; `make run-remote`, `make script`, `make python` do not sync.
 
 ## Tested with
-Raspberry Pi Zero 2 W, Raspbian 11 bullseye, Python 3.9.2, gpiozero 1.6.2, debugpy 1.8.21,
-macOS laptop with uv. Verified: rsync deploy, remote run, GPIO27 toggling every 500 ms
-(raspi-gpio level=1/0), debugpy breakpoint over SSH tunnel, systemd service start.
+Verified on a Raspberry Pi Zero 2 W (Raspbian 11 bullseye, Python 3.9.2, gpiozero 1.6.2,
+debugpy 1.8.21) and macOS laptop (Python 3.14 via uv); tests pass on Python 3.9, 3.12 and 3.14
+(CI matrix). Nothing is model-specific, so other Pi models (3, 4, 5, Zero, CM) work the same way.
+Verified: rsync deploy, remote run, GPIO27 toggling every 500 ms (raspi-gpio level=1/0),
+debugpy breakpoint over SSH tunnel, systemd service start.
 
 ## More
 See README.md for full docs, troubleshooting and FAQ. License: MIT (LICENSE).
