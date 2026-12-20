@@ -49,7 +49,7 @@ set +a
 RPI_HOST="${RPI_HOST:-}"
 RPI_USER="${RPI_USER:-}"
 RPI_PORT="${RPI_PORT:-22}"
-RPI_DIR="${RPI_DIR:-iotnode}"
+RPI_DIR="${RPI_DIR:-pi_app}"
 if [[ -n "$RPI_HOST" ]]; then ok "RPI_HOST=$RPI_HOST"; else fail "RPI_HOST is empty"; fi
 if [[ -n "$RPI_USER" ]]; then ok "RPI_USER=$RPI_USER"; else fail "RPI_USER is empty"; fi
 if [[ "$RPI_DIR" == "~"* ]]; then
@@ -124,10 +124,10 @@ else
 fi
 
 if remote 'command -v systemctl >/dev/null'; then
-  if remote 'systemctl list-unit-files iotnode.service >/dev/null 2>&1 && systemctl is-active --quiet iotnode'; then
-    ok "systemd service 'iotnode' is active"
+  if remote 'systemctl list-unit-files pi_app.service >/dev/null 2>&1 && systemctl is-active --quiet pi_app'; then
+    ok "systemd service 'pi_app' is active"
   else
-    warn "systemd service 'iotnode' is not installed/running - use: make service-install"
+    warn "systemd service 'pi_app' is not installed/running - use: make service-install"
   fi
 else
   warn "systemctl not found on the Pi - service targets are unavailable"

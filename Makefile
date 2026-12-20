@@ -31,7 +31,7 @@ blink: ## Same as `run` in blink mode (ARGS="--interval 1 --led-pin 17")
 	./scripts/remote.sh run --blink $(ARGS)
 
 run-local: ## Run on the Mac with the Mac's Python (simulated LED, no GPIO)
-	$(UV) run iotnode --simulate
+	$(UV) run pi_app --simulate
 
 run-remote: ## Run the already-deployed code on the Pi (no sync)
 	./scripts/remote.sh run $(ARGS)

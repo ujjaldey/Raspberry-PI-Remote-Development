@@ -17,7 +17,7 @@ fi
 : "${RPI_HOST:?Set RPI_HOST in deploy.conf (copy deploy.conf.example and edit it)}"
 : "${RPI_USER:?Set RPI_USER in deploy.conf (copy deploy.conf.example and edit it)}"
 RPI_PORT="${RPI_PORT:-22}"
-RPI_DIR="${RPI_DIR:-iotnode}"
+RPI_DIR="${RPI_DIR:-pi_app}"
 DEBUG_PORT="${DEBUG_PORT:-5678}"
 
 SSH_OPTS=(
@@ -113,7 +113,7 @@ case "$cmd" in
     # when the debug session ends.
     ssh -t -L "127.0.0.1:$DEBUG_PORT:127.0.0.1:$DEBUG_PORT" \
       -p "$RPI_PORT" -o ControlPath=none -o ExitOnForwardFailure=yes "$TARGET" \
-      "cd '$RPI_DIR' && DEBUG_PORT='$DEBUG_PORT' exec ./scripts/rpi/debug.sh -m iotnode$(quote_args "$@")"
+      "cd '$RPI_DIR' && DEBUG_PORT='$DEBUG_PORT' exec ./scripts/rpi/debug.sh -m pi_app$(quote_args "$@")"
     ;;
   debug-script)
     if [[ $# -eq 0 ]]; then
@@ -129,16 +129,16 @@ case "$cmd" in
       "cd '$RPI_DIR' && DEBUG_PORT='$DEBUG_PORT' exec ./scripts/rpi/debug.sh '$rel'$(quote_args "$@")"
     ;;
   logs)
-    ssh "${SSH_OPTS[@]}" "$TARGET" "journalctl -u iotnode -f -n 50"
+    ssh "${SSH_OPTS[@]}" "$TARGET" "journalctl -u pi_app -f -n 50"
     ;;
   status)
-    ssh "${SSH_OPTS[@]}" "$TARGET" "systemctl status iotnode --no-pager"
+    ssh "${SSH_OPTS[@]}" "$TARGET" "systemctl status pi_app --no-pager"
     ;;
   restart)
-    ssh "${SSH_OPTS[@]}" "$TARGET" "sudo systemctl restart iotnode"
+    ssh "${SSH_OPTS[@]}" "$TARGET" "sudo systemctl restart pi_app"
     ;;
   stop)
-    ssh "${SSH_OPTS[@]}" "$TARGET" "sudo systemctl stop iotnode"
+    ssh "${SSH_OPTS[@]}" "$TARGET" "sudo systemctl stop pi_app"
     ;;
   service-install)
     ssh "${SSH_OPTS[@]}" "$TARGET" "cd '$RPI_DIR' && ./scripts/rpi/install-service.sh"

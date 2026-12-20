@@ -9,7 +9,7 @@ from __future__ import annotations
 import logging
 from typing import Protocol
 
-log = logging.getLogger("iotnode.hardware")
+log = logging.getLogger("pi_app.hardware")
 
 
 class Hardware(Protocol):

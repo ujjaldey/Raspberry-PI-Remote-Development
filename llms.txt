@@ -1,4 +1,4 @@
-# Raspberry Pi IoT Boilerplate (iotnode)
+# Raspberry Pi IoT Boilerplate (pi_app)
 
 > Python IoT starter template: develop and test on a Mac/Linux laptop, deploy over SSH
 > with rsync, and run or debug on a headless Raspberry Pi using the Pi's own Python
@@ -7,26 +7,29 @@
 License: MIT. Language: Python (>=3.9) + bash glue. Hardware library: gpiozero.
 
 ## What it does
-- `make run` syncs the project to the Pi and runs `python -m iotnode` there; logs stream to the laptop.
+- `make run` syncs the project to the Pi and runs `python -m pi_app` there; logs stream to the laptop.
 - Default demo: blinks an LED on BCM GPIO27 every 500 ms, logs one JSON line per toggle
   (`host`, `pin`, `led`, `temperature_c`, `threshold_c`). `--no-blink` switches to
   temperature-threshold mode; `--simulate` runs without GPIO.
 - `make debug` starts debugpy on the Pi (127.0.0.1:5678), tunnels it over SSH, and waits
-  for a DAP client (VS Code config is generated as .vscode/launch.json).
-- `make service-install` installs/starts a systemd unit (`iotnode.service`).
+  for a DAP client. `make deploy` generates a git-ignored .vscode/ folder (launch.json
+  with pathMappings, plus tasks.json/extensions.json copied from tracked editors/vscode/).
+- `make service-install` installs/starts a systemd unit (`pi_app.service`).
 - `make test` runs pytest on the laptop with simulated hardware (no Pi needed).
 - `make doctor` checks tools, deploy.conf, SSH, Pi Python, gpiozero, debugpy, sudo, service.
 
 ## Files
-- `src/iotnode/app.py`: Config (env IOT_* + CLI flags), CLI, read_once(), run loop, JSON logs.
-- `src/iotnode/hardware.py`: `Hardware` protocol, `SimulatedHardware`, `GpioHardware` (lazy gpiozero import).
+- `src/pi_app/app.py`: Config (env IOT_* + CLI flags), CLI, read_once(), run loop, JSON logs.
+- `src/pi_app/hardware.py`: `Hardware` protocol, `SimulatedHardware`, `GpioHardware` (lazy gpiozero import).
 - `tests/test_app.py`: pytest tests using stub/simulated hardware.
 - `examples/gpio_check.py`: prints Pi/Python/GPIO info and pulses GPIO27 once.
-- `scripts/deploy.sh`: rsync laptop -> Pi, runs bootstrap, writes .vscode/launch.json.
+- `scripts/deploy.sh`: rsync laptop -> Pi, runs bootstrap, refreshes local .vscode/ from editors/vscode/ + deploy.conf.
 - `scripts/remote.sh`: laptop-side runner (run, simulate, script, python, debug, debug-script, logs, status, restart, stop, service-install, ssh).
 - `scripts/doctor.sh`: health check.
 - `scripts/rpi/`: Pi-side helpers (python.sh resolves Pi interpreter, run.sh, debug.sh, bootstrap.sh, install-service.sh).
-- `deploy/iotnode.service`: systemd unit template.
+- `deploy/pi_app.service`: systemd unit template.
+- `editors/vscode/`: optional VS Code templates (tasks.json, extensions.json); .vscode/ is generated locally and git-ignored.
+- `pi_app` is only a placeholder package name; rename it freely (see README "Rename the project").
 - `deploy.conf.example`: copy to `deploy.conf` (git-ignored) and set RPI_HOST, RPI_USER, RPI_PORT, RPI_DIR.
 - `Makefile`, `pyproject.toml` (uv), `.github/workflows/ci.yml`.
 

@@ -11,4 +11,4 @@ RPI_USER=pi
 RPI_PORT=22
 
 # Directory on the Pi (relative to the login user's home, or an absolute path; no "~")
-RPI_DIR=iotnode
+RPI_DIR=pi_app

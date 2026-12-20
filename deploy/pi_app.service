@@ -1,5 +1,5 @@
 [Unit]
-Description=iotnode temperature sensor node
+Description=pi_app temperature sensor node
 After=network-online.target
 Wants=network-online.target
 

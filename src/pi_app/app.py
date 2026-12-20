@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 
 from .hardware import GpioHardware, Hardware, SimulatedHardware
 
-log = logging.getLogger("iotnode")
+log = logging.getLogger("pi_app")
 
 _TRUTHY = {"1", "true", "yes", "on"}
 
@@ -76,7 +76,7 @@ class Args:
 
 def parse_args(argv: Sequence[str] | None) -> Args:
     parser = argparse.ArgumentParser(
-        prog="iotnode",
+        prog="pi_app",
         description="Blink an LED on a Raspberry Pi GPIO pin (and log each change as JSON).",
     )
     parser.add_argument(

@@ -3,7 +3,7 @@
 # `scripts/remote.sh debug ...` forwards that port over SSH so a DAP client
 # (VS Code, Neovim, etc.) can attach.
 # Waits for a debugger to attach before running anything.
-#   ./scripts/rpi/debug.sh -m iotnode --once --simulate
+#   ./scripts/rpi/debug.sh -m pi_app --once --simulate
 #   ./scripts/rpi/debug.sh some_script.py
 set -euo pipefail
 

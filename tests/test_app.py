@@ -9,8 +9,8 @@ import threading
 
 import pytest
 
-from iotnode.app import Config, cli, parse_args, read_once, resolve_config, run
-from iotnode.hardware import SimulatedHardware
+from pi_app.app import Config, cli, parse_args, read_once, resolve_config, run
+from pi_app.hardware import SimulatedHardware
 
 
 class StubHardware:
@@ -127,7 +127,7 @@ def test_blink_mode_alternates_led_every_cycle(caplog: pytest.LogCaptureFixture)
 
     hw.read_temperature = read_and_stop  # type: ignore[method-assign]
 
-    with caplog.at_level(logging.INFO, logger="iotnode"):
+    with caplog.at_level(logging.INFO, logger="pi_app"):
         run(hw, cfg, stop)
 
     payloads = [
@@ -154,7 +154,7 @@ def test_run_loop_logs_json_and_stops(caplog: pytest.LogCaptureFixture) -> None:
 
     hw.read_temperature = read_and_stop  # type: ignore[method-assign]
 
-    with caplog.at_level(logging.INFO, logger="iotnode"):
+    with caplog.at_level(logging.INFO, logger="pi_app"):
         run(hw, cfg, stop)
 
     payloads = [
@@ -165,7 +165,7 @@ def test_run_loop_logs_json_and_stops(caplog: pytest.LogCaptureFixture) -> None:
 
 
 def test_cli_once_simulated(caplog: pytest.LogCaptureFixture) -> None:
-    with caplog.at_level(logging.INFO, logger="iotnode"):
+    with caplog.at_level(logging.INFO, logger="pi_app"):
         assert cli(["--simulate", "--once", "--no-blink", "--threshold", "22"]) == 0
     payloads = [
         json.loads(r.getMessage()) for r in caplog.records if r.getMessage().startswith("{")
