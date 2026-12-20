@@ -1,0 +1,39 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Pi: Deploy",
+      "type": "shell",
+      "command": "./scripts/deploy.sh",
+      "problemMatcher": []
+    },
+    {
+      "label": "Pi: Run app (deploy + run on Pi)",
+      "type": "shell",
+      "command": "./scripts/remote.sh run",
+      "dependsOn": "Pi: Deploy",
+      "problemMatcher": []
+    },
+    {
+      "label": "Pi: Start debug server (then run Attach to Pi)",
+      "type": "shell",
+      "command": "./scripts/remote.sh debug",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Pi: Install/update systemd service",
+      "type": "shell",
+      "command": "./scripts/remote.sh service-install",
+      "dependsOn": "Pi: Deploy",
+      "problemMatcher": []
+    },
+    {
+      "label": "Mac: Test",
+      "type": "shell",
+      "command": "make test",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

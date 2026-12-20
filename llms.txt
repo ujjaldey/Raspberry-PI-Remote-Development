@@ -1,0 +1,59 @@
+# Raspberry Pi IoT Boilerplate (iotnode)
+
+> Python IoT starter template: develop and test on a Mac/Linux laptop, deploy over SSH
+> with rsync, and run or debug on a headless Raspberry Pi using the Pi's own Python
+> interpreter (remote interpreter workflow without PyCharm).
+
+License: MIT. Language: Python (>=3.9) + bash glue. Hardware library: gpiozero.
+
+## What it does
+- `make run` syncs the project to the Pi and runs `python -m iotnode` there; logs stream to the laptop.
+- Default demo: blinks an LED on BCM GPIO27 every 500 ms, logs one JSON line per toggle
+  (`host`, `pin`, `led`, `temperature_c`, `threshold_c`). `--no-blink` switches to
+  temperature-threshold mode; `--simulate` runs without GPIO.
+- `make debug` starts debugpy on the Pi (127.0.0.1:5678), tunnels it over SSH, and waits
+  for a DAP client (VS Code config is generated as .vscode/launch.json).
+- `make service-install` installs/starts a systemd unit (`iotnode.service`).
+- `make test` runs pytest on the laptop with simulated hardware (no Pi needed).
+- `make doctor` checks tools, deploy.conf, SSH, Pi Python, gpiozero, debugpy, sudo, service.
+
+## Files
+- `src/iotnode/app.py`: Config (env IOT_* + CLI flags), CLI, read_once(), run loop, JSON logs.
+- `src/iotnode/hardware.py`: `Hardware` protocol, `SimulatedHardware`, `GpioHardware` (lazy gpiozero import).
+- `tests/test_app.py`: pytest tests using stub/simulated hardware.
+- `examples/gpio_check.py`: prints Pi/Python/GPIO info and pulses GPIO27 once.
+- `scripts/deploy.sh`: rsync laptop -> Pi, runs bootstrap, writes .vscode/launch.json.
+- `scripts/remote.sh`: laptop-side runner (run, simulate, script, python, debug, debug-script, logs, status, restart, stop, service-install, ssh).
+- `scripts/doctor.sh`: health check.
+- `scripts/rpi/`: Pi-side helpers (python.sh resolves Pi interpreter, run.sh, debug.sh, bootstrap.sh, install-service.sh).
+- `deploy/iotnode.service`: systemd unit template.
+- `deploy.conf.example`: copy to `deploy.conf` (git-ignored) and set RPI_HOST, RPI_USER, RPI_PORT, RPI_DIR.
+- `Makefile`, `pyproject.toml` (uv), `.github/workflows/ci.yml`.
+
+## Commands
+- `cp deploy.conf.example deploy.conf` then edit host/user.
+- `make install` (uv sync --extra dev), `make doctor`, `make test`, `make lint`.
+- `make run` [ARGS="--interval 1 --led-pin 27 --no-blink --once --simulate"].
+- `make debug`, `make debug-script ARGS="examples/gpio_check.py"`, `make deploy`,
+  `make run-remote`, `make script ARGS="examples/gpio_check.py"`, `make python ARGS="--version"`,
+  `make service-install`, `make logs`, `make status`, `make restart`, `make stop`.
+
+## Defaults
+- LED: BCM GPIO27 (physical pin 13) via resistor to LED to GND.
+- Interval: 0.5 s. Blink mode on by default; threshold 25.0 C for --no-blink.
+- Env vars: IOT_LED_PIN, IOT_INTERVAL, IOT_BLINK, IOT_THRESHOLD_C, IOT_SIMULATE, IOT_DHT_PIN.
+
+## Pi requirements
+- Raspberry Pi OS, passwordless SSH key login, rsync, python3 (3.9+), gpiozero (system package).
+- python3-venv NOT required: bootstrap creates .venv with `--without-pip --system-site-packages`
+  and falls back to system python3. Optional: debugpy (`python -m pip install --user debugpy`).
+- Sync happens only inside `make run`, `make blink`, `make debug`, `make debug-script`,
+  `make service-install`, `make deploy`; `make run-remote`, `make script`, `make python` do not sync.
+
+## Tested with
+Raspberry Pi Zero 2 W, Raspbian 11 bullseye, Python 3.9.2, gpiozero 1.6.2, debugpy 1.8.21,
+macOS laptop with uv. Verified: rsync deploy, remote run, GPIO27 toggling every 500 ms
+(raspi-gpio level=1/0), debugpy breakpoint over SSH tunnel, systemd service start.
+
+## More
+See README.md for full docs, troubleshooting and FAQ. License: MIT (LICENSE).

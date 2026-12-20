@@ -1,0 +1,14 @@
+# Copy this file to deploy.conf and fill in your Pi's details.
+# deploy.conf is git-ignored. Shell syntax is allowed.
+
+# Hostname, IP, or an SSH config alias (e.g. "raspberrypi.local")
+RPI_HOST=raspberrypi.local
+
+# Login user on the Pi
+RPI_USER=pi
+
+# SSH port
+RPI_PORT=22
+
+# Directory on the Pi (relative to the login user's home, or an absolute path; no "~")
+RPI_DIR=iotnode
